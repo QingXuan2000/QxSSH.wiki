@@ -186,8 +186,9 @@ if (!(await requestAppPermission(['server:read', 'server:download']))) return;
 | `net/tcp` | WS | `net:tcp` | 发起原生 TCP 桥接隧道 |
 | `net/http` | POST | `net:http` | 服务端代发 HTTP 出向请求 |
 | `apps/list` | GET | `apps:list` | 获取本地已安装应用 |
-| `apps/validate` | POST | `apps:validate` | 校验应用安装包结构 |
-| `apps/install` | POST | `apps:install` | 解包安装第三方应用 |
+| `apps/validate` | POST | `apps:validate` | 校验应用包结构（.qxp / 下载链接 / Git 仓库） |
+| `apps/git-branches` | POST | `apps:validate` | 枚举 Git 仓库远端分支，供安装前选择 |
+| `apps/install` | POST | `apps:install` | 解包安装第三方应用（.qxp / 下载链接 / Git 仓库） |
 | `apps/uninstall` | POST | `apps:uninstall` | 卸载应用并清理数据 |
 | `apps/link` | POST | `apps:link` | 软链接开发目录为应用 |
 | `apps/enabled` | POST | `apps:toggle` | 启用或禁用目标应用 |

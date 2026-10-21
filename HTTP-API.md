@@ -107,8 +107,9 @@
 | 方法 | 端点 | 权限 | 说明 |
 | --- | --- | --- | --- |
 | GET | `apps/list` | `apps:list` | 获取本地已安装应用清单 |
-| POST | `apps/validate` | `apps:validate` | 校验应用安装包结构与元数据 |
-| POST | `apps/install` | `apps:install` | 解包安装第三方应用 |
+| POST | `apps/validate` | `apps:validate` | 校验应用安装包结构与元数据（支持 .qxp 文件、下载链接或 Git 仓库） |
+| POST | `apps/install` | `apps:install` | 安装第三方应用（支持 .qxp 文件、下载链接或 Git 仓库） |
+| POST | `apps/git-branches` | `apps:validate` | 枚举 Git 仓库的远端分支（内置 go-git 引擎查询远端 ref，不落地克隆，无需系统 git） |
 | POST | `apps/uninstall` | `apps:uninstall` | 卸载应用并清理权限 |
 | POST | `apps/link` | `apps:link` | 软链接本地开发目录为应用 |
 | POST | `apps/enabled` | `apps:toggle` | 启用或禁用目标应用 |

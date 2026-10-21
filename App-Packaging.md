@@ -61,6 +61,17 @@ import { installApp } from '/assets/js/core/qxssh-api.js';
 await installApp(pkg);
 ```
 
+也支持直接从 **Git 仓库**安装：填仓库地址，可选指定分支与仓库内子目录（monorepo 场景）。分支枚举同样是内置引擎发起的远端 ref 列表查询，无需本机 git。先用 `getGitBranches(url)` 枚举分支，再提交：
+
+```js
+import { validateApp, installApp, getGitBranches } from '/assets/js/core/qxssh-api.js';
+const { defaultBranch, branches } = await getGitBranches('https://github.com/owner/repo.git');
+await validateApp({ git: 'https://github.com/owner/repo.git', branch: defaultBranch, path: 'apps/my-app' });
+await installApp({ git: 'https://github.com/owner/repo.git', branch: defaultBranch, path: 'apps/my-app' });
+```
+
+Git 安装由内置的纯 Go Git 引擎（`go-git`）完成，**不依赖系统 `git` 命令**。流程是浅克隆（单分支、`depth = 1`、不取 tag）到临时缓存再拷贝进 `apps/<id>`，缓存按 URL + 分支复用 5 分钟；安装后在目录内写入 `.qx-git` 记录来源（URL / 分支 / 提交 / 子目录），列表接口据此把 `source` 标为 `git`。仓库根目录没有 `manifest.json` 时需用 `path` 指定应用所在子目录。
+
 ## 开发模式（链接本地目录）
 
 不想每次打包，可把**本地目录**直接链接进来：

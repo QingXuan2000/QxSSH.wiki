@@ -85,7 +85,7 @@ internal/webui/
     icons/              图标（封装 lucide）
     app-bridge.js       应用 iframe ↔ 宿主桌面的 postMessage RPC 桥
     qxssh-sdk.js        对外统一 SDK 门面
-  apps/                 内置应用（terminal / files / hosts / tunnels / docker / browser / batch / taskmon / logs / settings / store）
+  apps/                 内置应用（terminal / files / hosts / tunnels / browser / batch / taskmon / logs / settings / store / systemd）
   assets/language/      宿主 i18n 语言包
 ```
 

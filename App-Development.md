@@ -6,6 +6,8 @@ QxSSH 的第三方应用就是**一个目录**：一个 `manifest.json` 加若�
 
 > **不需要构建步骤**：应用是原生 ES Module，直接写、直接装。
 
+> **官方应用仓库**：[`QxSSH-AppStore`](https://github.com/QingXuan2000/QxSSH-AppStore) —— `https://github.com/QingXuan2000/QxSSH-AppStore.git`。每个应用位于 `apps/<应用 ID>/` 子目录（例如 Docker 管理在 `apps/docker`），在应用管理器「从 Git 仓库安装」中填仓库地址 + 子目录即可安装，也可直接读源码学写法。
+
 ## 最小应用
 
 ```

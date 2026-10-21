@@ -72,7 +72,8 @@ const files = await api.sftpList(hosts[0].id, '/etc');
 | 函数 | 说明 |
 | --- | --- |
 | `listUserApps()` | 应用列表 |
-| `validateApp(pkg)` / `installApp(pkg)` | 校验 / 安装 |
+| `validateApp(pkg)` / `installApp(pkg)` | 校验 / 安装；`pkg` 为 FormData（.qxp 文件）、`{url}`（下载链接）或 `{git, branch, path}`（Git 仓库及可选分支 / 子目录） |
+| `getGitBranches(url)` | 枚举 Git 仓库远端分支，返回 `{defaultBranch, branches}` |
 | `linkApp(dir)` | 链接开发目录 |
 | `uninstallApp(id)` / `setAppEnabled(id, enabled)` | 卸载 / 启停 |
 | `appFileUrl(id, path)` | 应用文件 URL |
