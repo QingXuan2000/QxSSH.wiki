@@ -18,7 +18,7 @@ QxSSH 的每个 API 端点都声明它需要的**细粒度权限（Scope）**。
 
 ## 权限目录
 
-全量 88 项超细粒度 Scope 分布于 15 大分组，严格采用 `资源:动作` 规范命名（`danger` 为危险级别 1–3）：
+全量 97 项超细粒度 Scope 分布于 15 大分组，严格采用 `资源:动作` 规范命名（`danger` 为危险级别 1–3）：
 
 | 分组 | 权限 Scope | 危险级别 | 说明 |
 | --- | --- | --- | --- |
@@ -74,6 +74,15 @@ QxSSH 的每个 API 端点都声明它需要的**细粒度权限（Scope）**。
 | | `tunnel:start` | 3 | 启动远端 SSH 端口转发通道 |
 | | `tunnel:stop` | 2 | 停止正在运行的远端 SSH 端口转发通道 |
 | | `tunnel:local` | 3 | 在本机监听端口，把流量经 SSH 转发到目标主机（或 SOCKS5 代理） |
+| | `tunnel:tcp:local` | 3 | 启动 TCP 本机转发（-L），本机回环端口 → SSH → 远端 target |
+| | `tunnel:tcp:remote` | 3 | 启动 TCP 远端转发（-R），远端端口 → SSH → target |
+| | `tunnel:tcp:socks` | 3 | 启动 SOCKS5 动态代理（-D），本机端口按需经 SSH 连到任意远端地址 |
+| | `tunnel:udp:local` | 3 | 启动 UDP 转发：中继上传到远端临时目录执行，本机 UDP 端口经 SSH 转发到远端 UDP 服务 |
+| | `tunnel:udp:socks` | 3 | 动态代理额外接受 SOCKS5 UDP ASSOCIATE，客户端 UDP 数据报经远端中继发往任意地址 |
+| | `tunnel:tun` | 3 | 启动三层 TUN 隧道：本机虚拟网卡 ↔ 远端 sshd TUN 设备，整条 IP 层经 SSH 承载 |
+| | `tunnel:tcp:stop` | 2 | 停止运行中的 TCP 端口转发通道 |
+| | `tunnel:udp:stop` | 2 | 停止 UDP 转发并清理远端临时目录里的中继程序 |
+| | `tunnel:tun:stop` | 2 | 停止 TUN 隧道并关闭本机虚拟网卡 |
 | | `webproxy:start` | 2 | 启动内网 HTTP/Web 代理服务与端口映射 |
 | | `webproxy:stop` | 2 | 停止正在运行的内网 HTTP/Web 代理服务 |
 | | `net:tcp` | 3 | 通过服务端发起原生 TCP 桥接通道 |
@@ -178,7 +187,7 @@ if (!(await requestAppPermission(['server:read', 'server:download']))) return;
 | `files/attrs` | POST | `server:attrs` | 远端设置文件权限位/属主 |
 | `sudo/request` | POST | `sudo:request` | 申请 Sudo 凭据提权 |
 | `sudo/forget` | POST | `sudo:forget` | 清空内存中的 Sudo 凭据 |
-| `tunnel/start` | POST | `tunnel:start` | 启动 SSH 端口转发 |
+| `tunnel/start` | POST | `tunnel:start`（可代偿 `tunnel:tcp:local` / `tunnel:tcp:remote` / `tunnel:tcp:socks` / `tunnel:udp:local` / `tunnel:udp:socks` / `tunnel:tun`） | 启动 SSH 端口转发（含 `proto=udp` 的 UDP 转发、`udp=true` 的 SOCKS5 UDP ASSOCIATE、`type=tun` 的 TUN 隧道） |
 | `tunnel/list` | GET | `tunnel:list` | 查询端口转发与代理列表 |
 | `tunnel/stop` | POST | `tunnel:stop` | 停止指定的端口转发 |
 | `webproxy/start` | POST | `webproxy:start` | 启动内网 Web 反代映射 |
